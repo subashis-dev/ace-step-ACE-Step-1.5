@@ -50,6 +50,8 @@ class ServiceGenerateMixin:
         sampler_mode: str = "euler",
         velocity_norm_threshold: float = 0.0,
         velocity_ema_factor: float = 0.0,
+        eta: float = 0.0,
+        momentum: float = -0.75,
     ) -> Dict[str, Any]:
         """Generate music latents and metadata from text/audio conditioning inputs.
 
@@ -82,6 +84,8 @@ class ServiceGenerateMixin:
             sampler_mode: Sampler algorithm — ``"euler"`` or ``"heun"``.
             velocity_norm_threshold: Velocity norm clamping threshold (0 = disabled).
             velocity_ema_factor: Velocity EMA smoothing factor (0 = disabled).
+            eta: APG parallel-component scaling factor (0.0 = pure orthogonal guidance).
+            momentum: APG MomentumBuffer decay factor (default -0.75).
 
         Returns:
             Dict[str, Any]: Service output payload containing generated latents,
@@ -143,6 +147,8 @@ class ServiceGenerateMixin:
             sampler_mode=sampler_mode,
             velocity_norm_threshold=velocity_norm_threshold,
             velocity_ema_factor=velocity_ema_factor,
+            eta=eta,
+            momentum=momentum,
         )
         outputs, encoder_hidden_states, encoder_attention_mask, context_latents = (
             self._execute_service_generate_diffusion(
