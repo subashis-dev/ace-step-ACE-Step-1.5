@@ -38,6 +38,8 @@ class GenerateMusicExecuteMixin:
         velocity_ema_factor: float = 0.0,
         repaint_crossfade_frames: int = 10,
         repaint_injection_ratio: float = 0.5,
+        guidance_variant: str = "apg_classic",
+        guidance_params: Optional[Dict[str, Any]] = None,
     ) -> Dict[str, Any]:
         """Invoke ``service_generate`` while maintaining background progress estimation.
 
@@ -78,6 +80,8 @@ class GenerateMusicExecuteMixin:
                     audio_cover_strength=audio_cover_strength,
                     cover_noise_strength=cover_noise_strength,
                     use_adg=use_adg,
+                    guidance_variant=guidance_variant,
+                    guidance_params=guidance_params,
                     cfg_interval_start=cfg_interval_start,
                     cfg_interval_end=cfg_interval_end,
                     shift=shift,
