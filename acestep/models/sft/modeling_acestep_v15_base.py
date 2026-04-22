@@ -1865,6 +1865,8 @@ class AceStepConditionGenerationModel(AceStepPreTrainedModel):
         sampler_mode: str = "euler",
         velocity_norm_threshold: float = 0.0,
         velocity_ema_factor: float = 0.0,
+        eta: float = 0.0,
+        momentum: float = -0.75,
         **kwargs,
     ):
         # Backward-compat: accept the old misspelled key "diffusion_guidance_sale"
@@ -1948,7 +1950,7 @@ class AceStepConditionGenerationModel(AceStepPreTrainedModel):
         noise = self.prepare_noise(context_latents, seed)
         bsz, device, dtype = context_latents.shape[0], context_latents.device, context_latents.dtype
         past_key_values = EncoderDecoderCache(DynamicCache(), DynamicCache())
-        momentum_buffer = MomentumBuffer()
+        momentum_buffer = MomentumBuffer(momentum=momentum)
 
         # Cover noise initialization: blend noise with src_latents
         if cover_noise_strength > 0.0:
@@ -2035,6 +2037,7 @@ class AceStepConditionGenerationModel(AceStepPreTrainedModel):
                                 pred_uncond=pred_null_cond,
                                 guidance_scale=diffusion_guidance_scale,
                                 momentum_buffer=momentum_buffer,
+                                eta=eta,
                                 dims=[1],
                             )
                         else:

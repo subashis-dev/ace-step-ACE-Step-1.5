@@ -65,5 +65,38 @@ class ReleaseTaskParamParserTests(unittest.TestCase):
         self.assertEqual("meta-caption", parser.str("prompt"))
 
 
+    def test_sampler_and_dit_param_aliases_are_resolved(self):
+        """Parser should resolve camelCase aliases for sampler/DiT params."""
+
+        parser = RequestParser(
+            {
+                "samplerMode": "heun",
+                "velocityNormThreshold": "2.5",
+                "latentShift": "0.1",
+                "velocityEmaFactor": "0.95",
+                "latentRescale": "1.2",
+            }
+        )
+        self.assertEqual("heun", parser.str("sampler_mode"))
+        self.assertAlmostEqual(2.5, parser.float("velocity_norm_threshold"))
+        self.assertAlmostEqual(0.1, parser.float("latent_shift"))
+        self.assertAlmostEqual(0.95, parser.float("velocity_ema_factor"))
+        self.assertAlmostEqual(1.2, parser.float("latent_rescale"))
+
+    def test_apg_eta_and_momentum_aliases_are_resolved(self):
+        """Parser should resolve eta/momentum APG params from snake_case keys."""
+
+        parser = RequestParser({"eta": "0.5", "momentum": "-0.5"})
+        self.assertAlmostEqual(0.5, parser.float("eta"))
+        self.assertAlmostEqual(-0.5, parser.float("momentum"))
+
+    def test_apg_eta_and_momentum_resolve_from_nested_param_obj(self):
+        """Parser should resolve eta/momentum from nested param_obj payload."""
+
+        parser = RequestParser({"param_obj": {"eta": 0.75, "momentum": -0.9}})
+        self.assertAlmostEqual(0.75, parser.float("eta"))
+        self.assertAlmostEqual(-0.9, parser.float("momentum"))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -36,6 +36,8 @@ class GenerateMusicExecuteMixin:
         sampler_mode: str = "euler",
         velocity_norm_threshold: float = 0.0,
         velocity_ema_factor: float = 0.0,
+        eta: float = 0.0,
+        momentum: float = -0.75,
         repaint_crossfade_frames: int = 10,
         repaint_injection_ratio: float = 0.5,
     ) -> Dict[str, Any]:
@@ -85,6 +87,8 @@ class GenerateMusicExecuteMixin:
                     sampler_mode=sampler_mode,
                     velocity_norm_threshold=velocity_norm_threshold,
                     velocity_ema_factor=velocity_ema_factor,
+                    eta=eta,
+                    momentum=momentum,
                     audio_code_hints=service_inputs["audio_code_hints_batch"],
                     return_intermediate=service_inputs["should_return_intermediate"],
                     timesteps=timesteps,

@@ -59,6 +59,8 @@ class GenerationParams:
         normalization_db: Target loudness in dB for normalization (e.g., -1.0 for -1 dBFS peak).
         latent_shift: Additive shift applied to DiT latents before VAE decode (default 0, no shift).
         latent_rescale: Multiplicative rescale applied to DiT latents before VAE decode (default 1.0, no rescale).
+        eta: APG guidance eta (parallel-component scaling factor, default 0.0 = pure orthogonal guidance).
+        momentum: APG MomentumBuffer decay factor (default -0.75).
         
         # Generation Parameters
         inference_steps: Number of diffusion steps (e.g., 8 for turbo, 32–100 for base model).
@@ -138,6 +140,8 @@ class GenerationParams:
     sampler_mode: str = "euler"  # "euler" (first-order) or "heun" (second-order predictor-corrector)
     velocity_norm_threshold: float = 0.0  # Clamp velocity prediction norms (0 = disabled, try 2.0)
     velocity_ema_factor: float = 0.0  # Velocity EMA smoothing (0 = disabled, try 0.1)
+    eta: float = 0.0  # APG eta: parallel-component scaling in adaptive projected guidance (default 0.0, pure orthogonal).
+    momentum: float = -0.75  # APG momentum: MomentumBuffer decay factor for accumulated guidance diff (default -0.75).
     # Custom timesteps (parsed from string like "0.97,0.76,0.615,0.5,0.395,0.28,0.18,0.085,0")
     # If provided, overrides inference_steps and shift
     timesteps: Optional[List[float]] = None
@@ -649,6 +653,8 @@ def generate_music(
             "sampler_mode": params.sampler_mode,
             "velocity_norm_threshold": params.velocity_norm_threshold,
             "velocity_ema_factor": params.velocity_ema_factor,
+            "eta": params.eta,
+            "momentum": params.momentum,
             "timesteps": params.timesteps,
             "latent_shift": params.latent_shift,
             "latent_rescale": params.latent_rescale,
