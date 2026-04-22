@@ -38,7 +38,7 @@ class GenerateMusicExecuteMixin:
         velocity_ema_factor: float = 0.0,
         repaint_crossfade_frames: int = 10,
         repaint_injection_ratio: float = 0.5,
-        guidance_variant: str = "apg_classic",
+        guidance_variant: Optional[str] = None,
         guidance_params: Optional[Dict[str, Any]] = None,
     ) -> Dict[str, Any]:
         """Invoke ``service_generate`` while maintaining background progress estimation.
